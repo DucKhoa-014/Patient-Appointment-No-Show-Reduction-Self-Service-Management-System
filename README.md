@@ -1,6 +1,6 @@
 # Medical Appointment No-Show Analysis & Management System
 
-![Business Analysis](https://img.shields.io/badge/Domain-Business%20Analysis-blue?style=for-the-badge)
+![Business Analysis](https://img.shields.io/badge/Role-Business%20Analysis-blue?style=for-the-badge)
 ![SQL Server](https://img.shields.io/badge/Tools-SQL%20Server-red?style=for-the-badge&logo=microsoftsqlserver)
 ![Power BI](https://img.shields.io/badge/Tools-Power%20BI-yellow?style=for-the-badge&logo=powerbi)
 ![Excel](https://img.shields.io/badge/Tools-Excel-green?style=for-the-badge&logo=microsoftexcel)
