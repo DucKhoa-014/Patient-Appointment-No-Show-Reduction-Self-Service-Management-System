@@ -1,0 +1,427 @@
+Summary,Issue key,Issue id,Issue Type,Status,Project key,Project name,Project type,Project lead,Project lead id,Project description,Priority,Resolution,Assignee,Assignee Id,Reporter,Reporter Id,Creator,Creator Id,Created,Updated,Last Viewed,Resolved,Due date,Votes,Labels,Description,Environment,Watchers,Watchers Id,Original estimate,Remaining Estimate,Time Spent,Work Ratio,Σ Original Estimate,Σ Remaining Estimate,Σ Time Spent,Security Level,Custom field (Development),Custom field (Issue color),Custom field (Rank),Custom field (Start date),Custom field (Team),Parent,Parent key,Parent summary,Status category,Status category changed
+Patient Appointment Reminder and Self-Service Management System,KAN-4,10013,Epic,To Do,KAN,Patient Appointment Reminder and Self-Service Management System,software,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,,Medium,,,,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,11/Dec/26 3:42 PM,11/Dec/26 3:42 PM,11/Dec/26 4:35 PM,,,0,,"h2. Objective
+
+Improve patient appointment attendance and streamline appointment management through timely reminders and self-service features.
+
+h2. Scope
+
+The system will allow patients to:
+
+* Receive SMS appointment reminders.
+* View upcoming appointment details.
+* Confirm their attendance.
+* Request appointment rescheduling.
+* Cancel appointments when necessary.
+
+Clinic staff will be able to:
+
+* Monitor appointment statuses.
+* Review patient confirmations and appointment changes.
+* Update attendance outcomes.
+* Track basic appointment and reminder performance.
+
+h2. Expected Outcome
+
+Reduce missed appointments, improve communication between patients and clinic staff, and make appointment management more efficient.",,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,,,,,,,,,{},purple,0|i0002w:,,,,,,To Do,11/Dec/26 3:42 PM
+US-01 - View Existing Appointment Details,KAN-5,10014,Story,To Do,KAN,Patient Appointment Reminder and Self-Service Management System,software,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,,High,,,,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,11/Dec/26 3:48 PM,11/Dec/26 3:48 PM,,,,0,US-01,"h3. User Story
+
+As a patient, I want to view the details of my existing appointment, so that I can check when and where I am expected to attend.
+
+h3. Acceptance Criteria
+
+*Scenario 1: Patient views an existing appointment*
+
+Given a patient has a valid appointment record
+And the patient has completed the required access verification
+When the patient opens the appointment page
+Then the system displays the appointment date and time
+And the system displays other relevant appointment details available from the clinic system.
+
+*Scenario 2: Appointment details cannot be retrieved*
+
+Given a patient has opened the appointment page
+When the system cannot retrieve the appointment details
+Then the system displays a clear message that the information is temporarily unavailable
+And the system does not display incomplete or misleading appointment information.
+
+h3. Requirement Traceability
+
+* Functional Requirement: FR-01
+* User Story ID: US-01",,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,,,,,,,,,{},,0|i00030:,,,10013,KAN-4,Patient Appointment Reminder and Self-Service Management System,To Do,11/Dec/26 3:48 PM
+US-02 - Receive an Initial SMS Reminder,KAN-6,10015,Story,To Do,KAN,Patient Appointment Reminder and Self-Service Management System,software,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,,High,,,,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,11/Dec/26 3:55 PM,11/Dec/26 3:55 PM,,,,0,US-02,"h3. User Story
+
+As a patient, I want to receive an SMS reminder before my appointment, so that I have an opportunity to review my appointment and take action if my plans have changed.
+
+h3. Acceptance Criteria
+
+*Scenario 1: Reminder is scheduled for an upcoming appointment*
+
+Given an appointment is active
+And a valid patient contact number is available
+When the appointment reaches the configured initial reminder time
+Then the system submits an SMS reminder to the SMS provider
+And the reminder includes the appointment information permitted by clinic policy
+And the reminder includes a secure link to the self-service interface.
+
+*Scenario 2: Appointment is created inside the normal reminder lead time*
+
+Given an appointment is created less than the configured reminder lead time before the appointment
+And a valid patient contact number is available
+When the appointment is saved
+Then the system schedules or submits an appropriate reminder shortly after booking
+And the system does not wait for the normal reminder window to pass.
+
+*Scenario 3: No usable contact number is available*
+
+Given an appointment is eligible for a reminder
+And no usable patient contact number is available
+When the reminder process runs
+Then the system does not submit an SMS
+And the case is recorded or surfaced for staff follow-up where supported.
+
+h3. Requirement Traceability
+
+* Functional Requirements: FR-02, FR-08
+* Business Rules: BR-01, BR-03
+* User Story ID: US-02
+
+h3. Business Rule Note
+
+The proposed initial reminder timing is approximately 48 hours before the appointment. This is a design assumption that must be confirmed with the clinic.",,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,,,,,,,,,{},,0|i0003b:,,,10013,KAN-4,Patient Appointment Reminder and Self-Service Management System,To Do,11/Dec/26 3:55 PM
+US-03 - Access the Self-Service Interface Securely,KAN-7,10016,Story,To Do,KAN,Patient Appointment Reminder and Self-Service Management System,software,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,,High,,,,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,11/Dec/26 4:10 PM,11/Dec/26 4:10 PM,,,,0,US-03,"h3. User Story
+
+As a patient, I want to access my appointment through a secure link, so that I can view and manage my appointment without needing to create a separate account.
+
+h3. Acceptance Criteria
+
+*Scenario 1: Patient accesses the interface using a valid link*
+
+Given a patient has received an SMS containing a valid self-service link
+When the patient opens the link
+Then the system validates the link
+And grants access to the appointment associated with that link
+And displays the available appointment management options.
+
+*Scenario 2: Patient accesses the interface using an invalid link*
+
+Given a patient opens an invalid or unrecognized link
+When the system validates the link
+Then access to appointment information is denied
+And the system displays a clear message explaining that the link is invalid.
+
+*Scenario 3: Patient accesses the interface using an expired link*
+
+Given a patient's self-service link has expired
+When the patient opens the link
+Then the system denies access to the appointment information
+And displays a message explaining that the link has expired
+And provides instructions for contacting the clinic or requesting assistance.
+
+h3. Requirement Traceability
+
+* Functional Requirement: FR-03
+* User Story ID: US-03",,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,,,,,,,,,{},,0|i0003e:,,,10013,KAN-4,Patient Appointment Reminder and Self-Service Management System,To Do,11/Dec/26 4:10 PM
+US-04 - Confirm Intention to Attend,KAN-8,10017,Story,To Do,KAN,Patient Appointment Reminder and Self-Service Management System,software,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,,High,,,,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,11/Dec/26 4:13 PM,11/Dec/26 4:13 PM,,,,0,US-04,"h3. User Story
+
+As a patient, I want to confirm that I plan to attend my appointment, so that the clinic can see my response in advance.
+
+h3. Acceptance Criteria
+
+*Scenario 1: Patient confirms an active appointment*
+
+Given the patient is viewing an active appointment
+When the patient selects the confirmation action
+And the system successfully records the response
+Then the appointment status changes to Confirmed
+And the patient sees an acknowledgement of the confirmation
+And the updated status is visible to authorized clinic staff.
+
+*Scenario 2: Patient tries to confirm an appointment that is no longer active*
+
+Given the appointment has already been cancelled or otherwise become ineligible for confirmation
+When the patient selects the confirmation action
+Then the system does not change the appointment status to Confirmed
+And the system explains that the appointment can no longer be confirmed through this action.
+
+h3. Requirement Traceability
+
+* Functional Requirements: FR-04, FR-09
+* Business Rules: BR-04, BR-06
+* User Story ID: US-04
+
+h3. Status Note
+
+Confirmed means the patient has indicated an intention to attend. It does not mean the patient has attended; attendance is recorded separately by clinic staff.",,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,,,,,,,,,{},,0|i0003o:,,,10013,KAN-4,Patient Appointment Reminder and Self-Service Management System,To Do,11/Dec/26 4:13 PM
+US-05 - Request or Complete an Appointment Reschedule,KAN-9,10018,Story,To Do,KAN,Patient Appointment Reminder and Self-Service Management System,software,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,,High,,,,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,11/Dec/26 4:27 PM,11/Dec/26 4:27 PM,,,,0,US-05,"h3. User Story
+
+As a patient, I want to request or complete a reschedule for an existing appointment, so that I can change the appointment when I am no longer available at the original time.
+
+h3. Acceptance Criteria
+
+*Scenario 1: Patient selects an available replacement slot*
+
+Given the patient is viewing an active appointment
+And the appointment system provides available slots
+And the requested change is within clinic rescheduling rules
+When the patient selects an available replacement slot and submits the change
+And the appointment system successfully updates the appointment
+Then the system displays the updated appointment details
+And the system records the rescheduled appointment status or outcome
+And the patient sees a confirmation of the change.
+
+*Scenario 2: Direct rescheduling is not supported by the integration*
+
+Given the patient is viewing an active appointment
+And the system cannot directly update appointment slots
+When the patient submits a rescheduling request
+Then the system records the request for clinic staff to process
+And the patient sees an acknowledgement that the request has been submitted
+And the system does not present the request as a completed reschedule.
+
+*Scenario 3: Requested slot is unavailable or the change is outside clinic rules*
+
+Given the patient is attempting to reschedule an appointment
+When the requested slot is unavailable or the request does not meet clinic rules
+Then the system does not update the appointment to the requested slot
+And the system explains that the requested change could not be completed.
+
+h3. Requirement Traceability
+
+* Functional Requirements: FR-05, FR-09
+* Business Rules: BR-04, BR-07
+* User Story ID: US-05
+
+h3. Dependency
+
+Direct rescheduling requires current slot availability and an appointment-system update function. If either is unavailable, the pilot may support a request workflow for staff to process.",,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,,,,,,,,,{},,0|i0003q:,,,10013,KAN-4,Patient Appointment Reminder and Self-Service Management System,To Do,11/Dec/26 4:27 PM
+US-06 - Cancel an Existing Appointment,KAN-10,10019,Story,To Do,KAN,Patient Appointment Reminder and Self-Service Management System,software,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,,High,,,,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,11/Dec/26 4:28 PM,11/Dec/26 4:28 PM,,,,0,US-06,"h3. User Story
+
+As a patient, I want to cancel an existing appointment when I cannot attend, so that the clinic can update the appointment record and manage the released slot.
+
+h3. Acceptance Criteria
+
+*Scenario 1: Patient cancels an eligible appointment*
+
+Given the patient is viewing an active appointment
+And the cancellation is permitted by clinic policy
+When the patient confirms the cancellation action
+And the system successfully records the cancellation
+Then the appointment status changes to Cancelled
+And the patient sees an acknowledgement
+And authorized clinic staff can see the updated status.
+
+*Scenario 2: Cancellation is not permitted*
+
+Given the patient is viewing an appointment that is outside the permitted cancellation conditions
+When the patient attempts to cancel the appointment
+Then the system does not cancel the appointment automatically
+And the system explains how the patient can contact the clinic.
+
+*Scenario 3: Cancellation update fails*
+
+Given the patient has submitted a cancellation request
+When the connected appointment system cannot save the change
+Then the system does not show the cancellation as completed
+And the system informs the patient that the clinic may need to assist.
+
+h3. Requirement Traceability
+
+* Functional Requirements: FR-06, FR-09
+* Business Rules: BR-04, BR-06, BR-07
+* User Story ID: US-06",,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,,,,,,,,,{},,0|i0003z:,,,10013,KAN-4,Patient Appointment Reminder and Self-Service Management System,To Do,11/Dec/26 4:28 PM
+US-07 - Receive a Follow-up Reminder When There Is No Response,KAN-11,10020,Story,To Do,KAN,Patient Appointment Reminder and Self-Service Management System,software,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,,Medium,,,,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,11/Dec/26 4:30 PM,11/Dec/26 4:30 PM,,,,0,US-07,"h3. User Story
+
+As a patient, I want to receive a follow-up reminder when I have not responded to the initial reminder, so that I have another opportunity to review and manage my appointment.
+
+h3. Acceptance Criteria
+
+*Scenario 1: Eligible appointment has no patient response*
+
+Given an active appointment has received an initial reminder
+And the patient has not confirmed, cancelled, or requested a reschedule
+When the configured follow-up reminder time is reached
+Then the system submits a follow-up SMS reminder
+And the reminder includes the secure self-service link.
+
+*Scenario 2: Patient has already responded*
+
+Given an appointment has received an initial reminder
+And the patient has already confirmed, cancelled, or submitted a rescheduling action
+When the follow-up reminder process runs
+Then the system does not send the follow-up reminder.
+
+*Scenario 3: Appointment is no longer active*
+
+Given an appointment has been cancelled or otherwise become ineligible
+When the follow-up reminder process runs
+Then the system does not send a follow-up reminder.
+
+h3. Requirement Traceability
+
+* Functional Requirement: FR-07
+* Business Rules: BR-02, BR-05
+* User Story ID: US-07
+
+h3. Business Rule Note
+
+The proposed follow-up reminder timing is approximately 24 hours before the appointment. The timing and definition of a response must be confirmed with the clinic.",,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,,,,,,,,,{},,0|i00040:,,,10013,KAN-4,Patient Appointment Reminder and Self-Service Management System,To Do,11/Dec/26 4:30 PM
+US-08 - Monitor Appointment Statuses,KAN-12,10021,Story,To Do,KAN,Patient Appointment Reminder and Self-Service Management System,software,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,,High,,,,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,11/Dec/26 4:31 PM,11/Dec/26 4:31 PM,,,,0,US-08,"h3. User Story
+
+As clinic staff, I want to view appointments and their current statuses, so that I can monitor upcoming appointments and identify cases that may need attention.
+
+h3. Acceptance Criteria
+
+*Scenario 1: Authorized staff member views appointment statuses*
+
+Given a staff member has successfully signed in with an authorized staff role
+When the staff member opens the appointment management view
+Then the system displays appointments available to that staff member
+And each appointment displays its current status
+And the statuses include Scheduled, Confirmed, Cancelled, Attended, and No-show where applicable.
+
+*Scenario 2: Unauthorized user attempts to open the staff view*
+
+Given a user does not have an authorized staff role
+When the user attempts to open the staff appointment view
+Then the system denies access.
+
+h3. Requirement Traceability
+
+* Functional Requirement: FR-10
+* Non-Functional Requirement: NFR-01
+* User Story ID: US-08",,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,,,,,,,,,{},,0|i00048:,,,10013,KAN-4,Patient Appointment Reminder and Self-Service Management System,To Do,11/Dec/26 4:31 PM
+US-09 - Record Appointment Attendance Outcome,KAN-13,10022,Story,To Do,KAN,Patient Appointment Reminder and Self-Service Management System,software,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,,High,,,,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,11/Dec/26 4:32 PM,11/Dec/26 4:32 PM,,,,0,US-09,"h3. User Story
+
+As authorized clinic staff, I want to record whether a patient attended an appointment, so that the final appointment outcome is accurately reflected in the system.
+
+h3. Acceptance Criteria
+
+*Scenario 1: Staff records that the patient attended*
+
+Given an appointment is awaiting an attendance outcome
+And the staff member is authorized to update attendance
+When the staff member records the patient as Attended
+Then the appointment status is updated to Attended
+And the system records who made the update and when.
+
+*Scenario 2: Staff records that the patient did not attend*
+
+Given an appointment is awaiting an attendance outcome
+And the staff member is authorized to update attendance
+When the staff member records the patient as No-show
+Then the appointment status is updated to No-show
+And the system records who made the update and when.
+
+*Scenario 3: Patient did not respond to a reminder*
+
+Given a patient has not responded to an SMS reminder
+When the appointment attendance outcome has not yet been recorded by staff
+Then the system does not automatically mark the appointment as No-show.
+
+h3. Requirement Traceability
+
+* Functional Requirement: FR-11
+* Business Rules: BR-05, BR-06
+* Non-Functional Requirement: NFR-08
+* User Story ID: US-09",,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,,,,,,,,,{},,0|i0004n:,,,10013,KAN-4,Patient Appointment Reminder and Self-Service Management System,To Do,11/Dec/26 4:32 PM
+US-10 - Retain Reminder and Patient-Action History,KAN-14,10023,Story,To Do,KAN,Patient Appointment Reminder and Self-Service Management System,software,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,,Medium,,,,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,11/Dec/26 4:34 PM,11/Dec/26 4:34 PM,11/Dec/26 4:35 PM,,,0,US-10,"h3. User Story
+
+As clinic staff, I want reminder activity and patient appointment actions to be recorded, so that I can review what happened when following up on an appointment.
+
+h3. Acceptance Criteria
+
+*Scenario 1: Reminder activity is recorded*
+
+Given the system submits an SMS reminder to the SMS provider
+When the provider returns the available submission or delivery information
+Then the system records the reminder event and its timestamp
+And the system stores the returned outcome where available.
+
+*Scenario 2: Patient action is recorded*
+
+Given a patient confirms, cancels, or submits a rescheduling action
+When the system processes the action
+Then the system records the action and its timestamp
+And the system records the resulting status or request outcome.
+
+*Scenario 3: Repeated event is processed*
+
+Given the system receives the same event more than once
+When the event is processed
+Then the system avoids creating duplicate appointment changes
+And the event history remains traceable.
+
+h3. Requirement Traceability
+
+* Functional Requirement: FR-12
+* Non-Functional Requirements: NFR-05, NFR-08
+* User Story ID: US-10
+
+h3. Data Note
+
+A submitted or delivered SMS must not be described as read by the patient unless the service provides evidence of that specific event.",,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,,,,,,,,,{},,0|i0004u:,,,10013,KAN-4,Patient Appointment Reminder and Self-Service Management System,To Do,11/Dec/26 4:34 PM
+US-11 - View Basic Appointment Performance Reports,KAN-15,10024,Story,To Do,KAN,Patient Appointment Reminder and Self-Service Management System,software,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,,Medium,,,,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,11/Dec/26 4:35 PM,11/Dec/26 4:35 PM,,,,0,US-11,"h3. User Story
+
+As clinic staff or an authorized manager, I want to view basic appointment and reminder reports, so that I can monitor appointment outcomes and review how the process is performing.
+
+h3. Acceptance Criteria
+
+*Scenario 1: Authorized user views an appointment report*
+
+Given an authorized staff member opens the reporting area
+When the report is generated for the selected reporting period
+Then the report displays available appointment volume and attendance outcomes
+And the report displays no-show rate using the agreed calculation.
+
+*Scenario 2: Reminder and patient-action data is available*
+
+Given reminder, confirmation, cancellation, and rescheduling events have been recorded
+When the authorized user views the report
+Then the report includes the available reminder and patient-action measures
+And the report distinguishes unavailable data from a value of zero.
+
+*Scenario 3: No records exist for the selected period*
+
+Given no appointment records exist for the selected reporting period
+When the report is generated
+Then the system displays an appropriate no-data message
+And the system does not present missing values as zero-rate results.
+
+h3. Requirement Traceability
+
+* Functional Requirement: FR-13
+* User Story ID: US-11",,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,,,,,,,,,{},,0|i00058:,,,10013,KAN-4,Patient Appointment Reminder and Self-Service Management System,To Do,11/Dec/26 4:35 PM
+US-12 - Identify Reminder Delivery and Integration Issues,KAN-16,10025,Story,To Do,KAN,Patient Appointment Reminder and Self-Service Management System,software,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,,Low,,,,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,11/Dec/26 4:36 PM,11/Dec/26 4:36 PM,,,,0,US-12,"h3. User Story
+
+As clinic staff, I want unsuccessful reminder delivery or appointment-update cases to be visible when the connected services provide this information, so that I can follow up on cases that may need manual attention.
+
+h3. Acceptance Criteria
+
+*Scenario 1: SMS provider reports a delivery failure*
+
+Given an eligible reminder has been submitted to the SMS provider
+When the provider returns a delivery-failure status
+Then the system records the failure outcome
+And the failure is visible to authorized staff.
+
+*Scenario 2: Appointment update fails*
+
+Given a patient submits an appointment change
+When the connected appointment system reports that the update failed
+Then the system records the failure
+And the system does not display the requested change as completed
+And the case is visible to authorized staff for follow-up.
+
+*Scenario 3: External service provides no delivery status*
+
+Given an SMS has been submitted to the provider
+And the provider does not return delivery information
+When the system displays the reminder history
+Then the reminder is shown as submitted or with the appropriate known status
+And the system does not label the message as delivered or read without evidence.
+
+h3. Requirement Traceability
+
+* Functional Requirement: FR-14
+* Non-Functional Requirement: NFR-10
+* User Story ID: US-12",,Duc Khoa,712020:a5134999-17e9-44d6-acaf-94bcafd03d29,,,,,,,,,{},,0|i0005e:,,,10013,KAN-4,Patient Appointment Reminder and Self-Service Management System,To Do,11/Dec/26 4:36 PM
