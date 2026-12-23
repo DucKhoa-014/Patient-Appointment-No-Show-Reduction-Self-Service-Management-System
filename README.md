@@ -266,11 +266,3 @@ medical-appointment-no-show-analysis/
 * Evaluate the proposed pilot target using post-implementation data and a comparable patient population.
 
 ---
-
-## 🔗 8. Project Resources
-
-* **Power BI Report:** Add the PDF report or a permitted view-only report link here.
-* **Jira Backlog:** Add a view-only Jira project or backlog link here.
-* **Figma Prototype:** Add the Figma view-only prototype link here.
-
-> Replace the resource placeholders with shareable links only after checking access permissions. Do not include credentials, private patient information, or unrestricted access to confidential source data.
