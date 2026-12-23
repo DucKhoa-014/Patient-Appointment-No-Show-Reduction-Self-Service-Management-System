@@ -207,7 +207,6 @@ medical-appointment-no-show-analysis/
     ├── Prototype_Link.md
 ```
 
-*The directory structure is a recommended organization for the repository. Files marked as planned deliverables should only be added once they have been created and reviewed.*
 
 ---
 
