@@ -177,34 +177,54 @@ medical-appointment-no-show-analysis/
 │
 ├── README.md
 │
-├── Project Overview/
+├── 01_Project_Overview/
 │   └── Project Overview.md
 │
-├── Business Process Analysis/
-│   ├── As-is_Patient_Journey.png
-│   └── Reminder_Process_Analysis.md
+├── 02_Business_Process_Analysis/
+│   ├── As-is Patient Journey.png
+│   └── Reminder Process Analysis.md
 │
 ├── 03_Data_Analysis/
+│   │
+│   ├── Dataset/
+│   │   ├── Raw/
+│   │   │   └── KaggleV2-May-2016.csv
+│   │   └── Processed/
+│   │       └── Dataset Cleaned.xlsx
+│   │
 │   ├── SQL/
-│   └── Excel/
-│       └── Dataset_Analysis.pdf
+│   │   ├── Data_Preparation.sql
+│   │   ├── Analysis_1_Overall.sql
+│   │   ├── Analysis_2_Waiting_Time.sql
+│   │   ├── Analysis_3_SMS.sql
+│   │   └── Analysis_4_SMS_Waiting_Time.sql
+│   │
+│   └── Reports/
+│       └── Dataset Analysis.pdf
 │
 ├── 04_Problem_Analysis/
 │   └── Problem_Analysis.md
 │
 ├── 05_Requirements/
-│   ├── Epic_and_User_Stories.md
-│   └── Requirements_Traceability_Matrix.xlsx
+│   ├── Functional_and_Non_Functional_Requirements.md
+│   ├── Epic and User Stories.md
+│   └── Requirements Traceability Matrix.xlsx
 │
 ├── 06_Power_BI/
-│   ├── Medical_Check.pbix
+│   ├── Medical Check.pbix
+│   └── Medical Check.pdf
 │
 ├── 07_Jira/
-│   ├── Jira_Project_Link.md
-│   └── Screenshots/
+│   └── Jira - All issues.csv
 │
-└── 08_Figma_Prototype/
-    ├── Prototype_Link.md
+├── 08_Figma_Prototype/
+│   ├── Patient Interface (Figma).png
+│   │   ├── Link: https://www.figma.com/proto/6maX00mz26hYzrMnujk83G/PAMS-%E2%80%93-Appointment-Reminder-and-Self-Service-Management-System?node-id=1-3&starting-point-node-id=1%3A3&t=31HtrVufJ2FOYs0e-1
+│   └── Staff Interface (Figma).png
+│   │   ├── Link: https://www.figma.com/proto/6maX00mz26hYzrMnujk83G/PAMS-%E2%80%93-Appointment-Reminder-and-Self-Service-Management-System?node-id=1-4&starting-point-node-id=1%3A4&t=v6g0F8PKyNfJa1fk-1
+│
+└── 09_Project_Report/
+    └── Report.pdf
 ```
 
 
